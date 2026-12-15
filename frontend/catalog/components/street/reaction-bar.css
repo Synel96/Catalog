@@ -38,12 +38,26 @@
     animation: reaction-float-up 1s ease-in-out infinite;
   }
 
+  /* Ekekekek: the cat chatters at a bird it can't reach. */
   .reaction-btn.ekekekek:not(.calm):hover {
-    animation: reaction-pulse 0.6s infinite;
+    animation: reaction-chatter 0.12s infinite;
   }
 
+  .reaction-btn.ekekekek:not(.calm):hover::after {
+    content: "🐦";
+    font-size: 1.1rem;
+    animation: reaction-flutter 1.2s ease-in-out infinite;
+  }
+
+  /* Overnap: slow breathing, sleepy tilt and drifting Zzz. */
   .reaction-btn.nap:not(.calm):hover {
-    animation: reaction-relax 2s infinite;
+    animation: reaction-doze 2.4s ease-in-out infinite;
+  }
+
+  .reaction-btn.nap:not(.calm):hover::after {
+    content: "💤";
+    font-size: 1.1rem;
+    animation: reaction-zzz 1.8s ease-out infinite;
   }
 
   .reaction-btn.bury:not(.calm):hover {
@@ -79,11 +93,91 @@
 }
 
 .reaction-btn.ekekekek.burst {
-  animation: reaction-pulse 0.3s 2;
+  animation: reaction-chatter 0.12s 6;
+}
+
+.reaction-btn.ekekekek.burst::after {
+  content: "🐦";
+  font-size: 1.1rem;
+  animation: reaction-flutter 0.9s ease-in-out 1 forwards;
 }
 
 .reaction-btn.nap.burst {
-  animation: reaction-relax 0.9s 1;
+  animation: reaction-doze 0.9s ease-in-out 1;
+}
+
+.reaction-btn.nap.burst::after {
+  content: "💤";
+  font-size: 1.1rem;
+  animation: reaction-zzz 0.9s ease-out 1 forwards;
+}
+
+/* Fast little jaw jitter, like a cat chattering at the window. */
+@keyframes reaction-chatter {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+
+  50% {
+    transform: translateY(-2px) scale(1.04);
+  }
+}
+
+/* The bird darts back and forth above the button, then flies off. */
+@keyframes reaction-flutter {
+  0% {
+    opacity: 0;
+    transform: translate(-90%, 4px) rotate(-10deg);
+  }
+
+  25% {
+    opacity: 1;
+    transform: translate(-20%, -6px) rotate(8deg);
+  }
+
+  50% {
+    transform: translate(-80%, -2px) rotate(-8deg);
+  }
+
+  75% {
+    opacity: 1;
+    transform: translate(-30%, -8px) rotate(6deg);
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(40%, -18px) rotate(15deg);
+  }
+}
+
+/* Breathes in and out with a sleepy head tilt. */
+@keyframes reaction-doze {
+  0%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(-4deg) scale(1.05);
+  }
+}
+
+/* Zzz drifts up and to the side, growing as it fades. */
+@keyframes reaction-zzz {
+  0% {
+    opacity: 0;
+    transform: translate(-60%, 6px) scale(0.6);
+  }
+
+  30% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(10%, -20px) scale(1.2);
+  }
 }
 
 /* Bury: the paw scratches and the 💩 sinks out of sight. */
@@ -173,28 +267,6 @@
 
   50% {
     transform: translateX(3px);
-  }
-}
-
-@keyframes reaction-pulse {
-  0%,
-  100% {
-    transform: scale(1);
-  }
-
-  50% {
-    transform: scale(1.1);
-  }
-}
-
-@keyframes reaction-relax {
-  0%,
-  100% {
-    transform: rotate(0deg);
-  }
-
-  50% {
-    transform: rotate(2deg);
   }
 }
 
