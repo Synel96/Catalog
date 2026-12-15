@@ -1,4 +1,5 @@
 import "./Layout.css";
+import { Analytics } from "@vercel/analytics/react";
 import { useState } from "react";
 import { usePageContext } from "vike-react/usePageContext";
 import { I18nProvider } from "../components/I18nProvider";
@@ -70,6 +71,9 @@ function LayoutInner({ children }: { children: React.ReactNode }) {
       </PushDrawerBody>
       {/* Outside <PushDrawerBody> so toasts stay pinned to the viewport. */}
       <Toaster />
+      {/* Vercel Web Analytics: cookie-free page views, served from this origin
+          (/_vercel/insights), so the CSP needs no extra host. */}
+      <Analytics />
     </div>
   );
 }
