@@ -1,19 +1,18 @@
 import "./reaction-bar.css";
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { cn } from "@/lib/utils";
 import { getPostReactions, toggleReaction } from "@/src/services/reactionService";
 import type { ApiError, ReactionSummary, ReactionType } from "@/src/types/api";
 import { useTranslation } from "react-i18next";
 
-// Each reaction pill is tinted in its own colour (`tint`).
-const REACTIONS: { type: ReactionType; label: string; icon: string; tint: string }[] = [
-  { type: "purrfect", label: "Purrfect", icon: "/reactions/purrfect.webp", tint: "#ff8fb1" },
-  { type: "hisss", label: "Hisss", icon: "/reactions/hiss.webp", tint: "#ff6b5e" },
-  { type: "ekekekek", label: "Ekekekek", icon: "/reactions/ekekek.webp", tint: "#f5b83d" },
-  { type: "nap", label: "Overnap", icon: "/reactions/overnap.webp", tint: "#7fb2f0" },
+const REACTIONS: { type: ReactionType; label: string; icon: string }[] = [
+  { type: "purrfect", label: "Purrfect", icon: "/reactions/purrfect.webp" },
+  { type: "hisss", label: "Hisss", icon: "/reactions/hiss.webp" },
+  { type: "ekekekek", label: "Ekekekek", icon: "/reactions/ekekek.webp" },
+  { type: "nap", label: "Overnap", icon: "/reactions/overnap.webp" },
   // A paw burying it in the litter box.
-  { type: "bury", label: "Bury", icon: "/reactions/bury.webp", tint: "#b08968" },
+  { type: "bury", label: "Bury", icon: "/reactions/bury.webp" },
 ];
 
 type ReactionBarProps = {
@@ -78,7 +77,7 @@ export function ReactionBar({ postId, summary, myReaction, overlordId }: Reactio
       aria-label={t("reactions.label")}
       title={overlordId ? undefined : t("reactions.needOverlord")}
     >
-      {REACTIONS.map(({ type, label, icon, tint }) => {
+      {REACTIONS.map(({ type, label, icon }) => {
         const count = counts[type] ?? 0;
         const selected = mine === type;
         return (
@@ -90,13 +89,12 @@ export function ReactionBar({ postId, summary, myReaction, overlordId }: Reactio
             disabled={!overlordId || pending}
             aria-pressed={selected}
             aria-label={`${label}${count ? ` (${count})` : ""}`}
-            style={{ "--tint": tint } as CSSProperties}
             className={cn(
-              "reaction-btn relative flex h-12 shrink-0 snap-start items-center justify-center gap-1 rounded-full bg-(--tint)/12 px-2.5 ring-1 ring-(--tint)/35 transition-[background-color,box-shadow] disabled:cursor-not-allowed disabled:opacity-60 sm:h-[52px] sm:px-3",
+              "reaction-btn bg-muted/50 ring-border relative flex h-12 shrink-0 snap-start items-center justify-center gap-1 rounded-full px-2.5 ring-1 transition-[background-color,box-shadow] disabled:cursor-not-allowed disabled:opacity-60 sm:h-[52px] sm:px-3",
               "focus-visible:ring-ring/50 outline-none focus-visible:ring-3",
               selected
-                ? "bg-(--tint)/40 shadow-[0_3px_10px_-4px_var(--tint)] ring-2 ring-(--tint)"
-                : "[@media(hover:hover)]:hover:bg-(--tint)/25",
+                ? "bg-primary/25 dark:bg-primary/20 ring-primary ring-2"
+                : "[@media(hover:hover)]:hover:bg-accent/60",
               type,
               burst === type && "burst",
               calm === type && "calm"
