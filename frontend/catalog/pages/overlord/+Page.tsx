@@ -89,7 +89,7 @@ function OverlordProfile({ id }: { id: number }) {
         </Button>
       </div>
 
-      <section className="mb-8 border-t pt-6">
+      <section className="mb-8">
         <ProfileHeader
           overlord={overlord}
           onEdit={isOwn ? () => setEditOpen(true) : undefined}

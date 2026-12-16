@@ -1,15 +1,13 @@
 import { SearchIcon, XIcon } from "lucide-react";
 import { useEffect, useId, useRef, useState } from "react";
 import { navigate } from "vike/client/router";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { OverlordAvatar } from "@/components/overlord/OverlordAvatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { mediaUrl } from "@/src/services/api";
 import { searchOverlords } from "@/src/services/overlordsService";
 import type { ApiError, Overlord } from "@/src/types/api";
 import { overlordHref } from "./links";
-import { OVERLORD_PLACEHOLDER } from "./media";
 import { useTranslation } from "react-i18next";
 import { useLocalePath } from "@/src/i18n/hooks";
 
@@ -183,10 +181,11 @@ export function OverlordSearch() {
                   index === highlighted && "bg-accent"
                 )}
               >
-                <Avatar className="size-8">
-                  <AvatarImage src={mediaUrl(overlord.avatar, OVERLORD_PLACEHOLDER)} alt="" />
-                  <AvatarFallback>{overlord.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-                </Avatar>
+                <OverlordAvatar
+                  name={overlord.name}
+                  avatar={overlord.avatar}
+                  className="size-8 shrink-0 text-sm"
+                />
                 <span className="min-w-0">
                   <span className="block truncate font-semibold">{overlord.name}</span>
                   {overlord.slave_name && (

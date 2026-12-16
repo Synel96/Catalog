@@ -125,6 +125,23 @@ body {
   color: var(--foreground);
 }
 
+/* A faint paw print pattern behind every page, so the blush background
+   has some texture. */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--primary);
+  opacity: 0.09;
+  mask: url("/paw-pattern.svg") 0 0 / 180px 180px repeat;
+}
+
+.dark body::before {
+  opacity: 0.04;
+}
+
 html {
   font-family: "Geist Variable", sans-serif;
 }

@@ -1,7 +1,7 @@
 import { ChevronLeftIcon, ChevronRightIcon, PencilIcon, PlusIcon } from "lucide-react";
 import { useState } from "react";
 import { ImageViewerDialog } from "@/components/common/ImageViewerDialog";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { OverlordAvatar } from "@/components/overlord/OverlordAvatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { mediaUrl } from "@/src/services/api";
@@ -73,10 +73,12 @@ export function MyOverlordsCarousel({ overlords, onEdit, onCreate }: MyOverlords
             aria-label={t("overlords.viewAvatar", { name })}
             className="mb-2 rounded-full transition-transform duration-300 hover:scale-105"
           >
-            <Avatar className="border-primary size-[120px] border-4">
-              <AvatarImage src={avatarUrl} alt={t("overlords.avatarAlt", { name })} />
-              <AvatarFallback className="text-2xl">{name.slice(0, 2).toUpperCase()}</AvatarFallback>
-            </Avatar>
+            <OverlordAvatar
+              name={name}
+              avatar={current.avatar}
+              alt={t("overlords.avatarAlt", { name })}
+              className="size-[120px] text-5xl ring-4"
+            />
           </button>
 
           <h3 className="text-lg font-bold capitalize">{name}</h3>
