@@ -3,17 +3,15 @@ import { ImageIcon, PawPrintIcon } from "lucide-react";
 import { useId, useState } from "react";
 import { toast } from "sonner";
 import { UploadPreview } from "@/components/common/UploadPreview";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { OverlordAvatar } from "@/components/overlord/OverlordAvatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Textarea } from "@/components/ui/textarea";
 import { shrinkImage } from "@/lib/image";
-import { mediaUrl } from "@/src/services/api";
 import { createPost } from "@/src/services/postService";
 import { resetUploadProgress } from "@/src/store/useUploadStore";
 import type { ApiError, Overlord } from "@/src/types/api";
 import { CameraButton } from "./CameraCapture";
-import { OVERLORD_PLACEHOLDER } from "./media";
 import { useTranslation } from "react-i18next";
 
 type PostComposerProps = {
@@ -58,10 +56,11 @@ export function PostComposer({ overlord, onPosted }: PostComposerProps) {
     <Card className="p-2 shadow-md">
       <CardContent>
         <form onSubmit={handleSubmit} className="flex flex-wrap items-start gap-4">
-          <Avatar className="ring-primary size-14 ring-2">
-            <AvatarImage src={mediaUrl(overlord.avatar, OVERLORD_PLACEHOLDER)} alt="" />
-            <AvatarFallback>{overlord.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-          </Avatar>
+          <OverlordAvatar
+            name={overlord.name}
+            avatar={overlord.avatar}
+            className="size-14 text-2xl"
+          />
 
           <div className="grid min-w-0 flex-1 gap-2">
             <p className="text-primary-foreground dark:text-primary font-bold">{overlord.name}</p>

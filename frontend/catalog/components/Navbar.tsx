@@ -77,7 +77,7 @@ export function Navbar({ menuOpen, onMenuOpenChange }: NavbarProps = {}) {
   };
 
   return (
-    <header className="sticky top-0 z-40 border-b border-(--brand-on-surface)/10 bg-(--brand-surface) text-(--brand-on-surface) backdrop-blur supports-backdrop-filter:bg-[color-mix(in_oklch,var(--brand-surface),transparent_5%)]">
+    <header className="sticky top-0 z-40 border-b border-(--brand-on-surface)/10 bg-linear-to-r from-(--brand-surface) to-(--header-to) text-(--brand-on-surface) shadow-sm">
       <div className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between gap-2 px-4 sm:h-20 sm:gap-4 sm:px-6">
         <a
           href={localePath("/")}
