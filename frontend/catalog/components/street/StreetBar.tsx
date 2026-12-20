@@ -1,15 +1,13 @@
 import { CheckIcon, ChevronDownIcon, HomeIcon, UserRoundIcon } from "lucide-react";
 import { DropdownMenu } from "radix-ui";
 import { toast } from "sonner";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { OverlordAvatar } from "@/components/overlord/OverlordAvatar";
 import { Button } from "@/components/ui/button";
-import { mediaUrl } from "@/src/services/api";
 import { useAuthStore } from "@/src/store/useAuthStore";
 import { useOverlordsStore } from "@/src/store/useOverlordsStore";
 import { useStreetStore } from "@/src/store/useStreetStore";
 import type { Overlord } from "@/src/types/api";
 import { overlordHref } from "./links";
-import { OVERLORD_PLACEHOLDER } from "./media";
 import { OverlordSearch } from "./OverlordSearch";
 import { useTranslation } from "react-i18next";
 import { useLocalePath } from "@/src/i18n/hooks";
@@ -17,13 +15,8 @@ import { useLocalePath } from "@/src/i18n/hooks";
 const itemClass =
   "flex cursor-pointer items-center gap-2 rounded-md px-2 py-1.5 text-sm outline-none select-none data-highlighted:bg-accent data-highlighted:text-accent-foreground";
 
-function OverlordAvatar({ overlord, className }: { overlord: Overlord; className: string }) {
-  return (
-    <Avatar className={className}>
-      <AvatarImage src={mediaUrl(overlord.avatar, OVERLORD_PLACEHOLDER)} alt="" />
-      <AvatarFallback>{overlord.name.slice(0, 2).toUpperCase()}</AvatarFallback>
-    </Avatar>
-  );
+function StreetAvatar({ overlord, className }: { overlord: Overlord; className: string }) {
+  return <OverlordAvatar name={overlord.name} avatar={overlord.avatar} className={className} />;
 }
 
 // Navbar section shown while the user is out on the Street with an overlord.
@@ -60,9 +53,9 @@ export function StreetBar() {
           aria-label={t("street.switchLabel", { name: overlord.name })}
           title={t("street.onStreetWith", { name: overlord.name })}
         >
-          <OverlordAvatar
+          <StreetAvatar
             overlord={overlord}
-            className="ring-primary size-9 shrink-0 ring-2 transition-transform group-hover:scale-110"
+            className="size-9 shrink-0 text-base transition-transform group-hover:scale-110"
           />
           <span className="hidden truncate text-sm font-semibold xl:inline">
             {t("street.onStreetWith", { name: overlord.name })}
@@ -88,7 +81,7 @@ export function StreetBar() {
             >
               {overlords.map((o) => (
                 <DropdownMenu.RadioItem key={o.id} value={String(o.id)} className={itemClass}>
-                  <OverlordAvatar overlord={o} className="size-7 shrink-0" />
+                  <StreetAvatar overlord={o} className="size-7 shrink-0 text-sm" />
                   <span className="min-w-0 flex-1 truncate">{o.name}</span>
                   <DropdownMenu.ItemIndicator>
                     <CheckIcon className="text-primary-foreground dark:text-primary size-4" />

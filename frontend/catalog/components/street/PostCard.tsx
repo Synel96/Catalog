@@ -1,14 +1,15 @@
 import { MessageCircleIcon, PencilIcon, Trash2Icon } from "lucide-react";
 import { useState } from "react";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { mediaUrl } from "@/src/services/api";
 import type { Post } from "@/src/types/api";
-import { formatPostDate, OVERLORD_PLACEHOLDER } from "./media";
+import { mediaUrl } from "@/src/services/api";
+import { formatPostDate } from "./media";
 import { overlordHref } from "./links";
 import { CommentSection } from "./CommentSection";
 import { OverlordTitle } from "@/components/overlord/OverlordTitle";
+import { OverlordAvatar } from "@/components/overlord/OverlordAvatar";
+import { overlordStyle } from "@/lib/overlordColor";
 import { ReactionBar } from "./ReactionBar";
 import { useTranslation } from "react-i18next";
 import { useLang } from "@/src/i18n/hooks";
@@ -38,13 +39,19 @@ export function PostCard({ post, actingOverlord, canManage, onEdit, onDelete }: 
   }
 
   return (
-    <Card className="gap-3 overflow-hidden pb-2">
+    <Card
+      // The stripe is set inline: tailwind-merge would read border-l-(--overlord)
+      // as a width and drop border-l-4.
+      style={{ ...overlordStyle(post.overlord_name), borderLeft: "5px solid var(--overlord)" }}
+      className="gap-3 overflow-hidden pb-2"
+    >
       <CardContent className="flex items-center gap-3">
         <a href={profileHref} className="rounded-full transition-transform hover:scale-105">
-          <Avatar className="ring-primary size-11 ring-2">
-            <AvatarImage src={mediaUrl(post.overlord_avatar, OVERLORD_PLACEHOLDER)} alt="" />
-            <AvatarFallback>{post.overlord_name.slice(0, 2).toUpperCase()}</AvatarFallback>
-          </Avatar>
+          <OverlordAvatar
+            name={post.overlord_name}
+            avatar={post.overlord_avatar}
+            className="size-11 text-xl"
+          />
         </a>
         <div className="min-w-0 flex-1">
           <a href={profileHref} className="font-bold underline-offset-4 hover:underline">
